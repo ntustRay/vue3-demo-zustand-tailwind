@@ -6,9 +6,9 @@
       <!-- v-model binds the input to the newTask data property -->
       <!-- @keyup.enter calls the addTask method when the Enter key is pressed -->
       <input v-model="newTask" @keyup.enter="addTask" type="text" placeholder="Add a new task..."
-        class="flex-grow px-3 py-2 border rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        class="mc-field flex-grow px-3 py-2 border rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500">
       <button @click="addTask"
-        class="bg-blue-500 text-white px-4 py-2 rounded-r-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        class="mc-button bg-blue-500 text-white px-4 py-2 rounded-r-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
         Add Task
       </button>
     </div>
@@ -16,11 +16,11 @@
     <ul>
       <!-- v-for loops through the tasks array and renders a list item for each task -->
       <li v-for="task in tasks" :key="task.id" class="flex items-center mb-2">
-        <input type="checkbox" :checked="task.completed" @change="toggleTask(task)" class="mr-2">
+        <input type="checkbox" :checked="task.completed" @change="toggleTask(task)" class="mc-checkbox mr-2">
         <span :class="{'line-through text-gray-500': task.completed}" class="flex-grow">
           {{ task.text }}
         </span>
-        <button @click="deleteTask(task)" class="text-red-500 hover:text-red-700 focus:outline-none">
+        <button @click="deleteTask(task)" class="mc-button text-red-500 hover:text-red-700 focus:outline-none">
           Delete
         </button>
       </li>
